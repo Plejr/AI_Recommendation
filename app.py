@@ -311,7 +311,7 @@ def logout():
     return redirect(url_for('home'))
 
 # ==========================================
-# 5. HLAVNÍ APLIKAČNÍ CESTY (ROUTES)
+# 5. HLAVNÍ APLIKAČNÍ CESTY
 # ==========================================
 
 @app.route('/')
