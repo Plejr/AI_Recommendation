@@ -1,21 +1,28 @@
 services:
+  # Služba 1: Naše webová aplikace v Pythonu
   app:
+    # Sestaví obraz podle souboru Dockerfile v aktuální složce
     build: .
+    # Vystaví interní port 5000 pro reverzní proxy serveru
     ports:
       - "5000"
     environment:
-      - DATABASE_URL=postgresql://postgres:heslo123@db:5432/manhwadb
-      - OPENAI_API_KEY=OPENAI_API_KEY
-      - OPENAI_BASE_URL=
-      - PORT=5000
+      # Připojovací řetězec k databázi (hostname "db" odpovídá názvu služby níže)
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-heslo123}@db:5432/manhwadb
+      # Adresa školního AI API (OPENAI_API_KEY doplní server automaticky)
+      - OPENAI_BASE_URL=https://kurim.ithope.eu/v1
+    # Zajistí, že kontejner s databází začne startovat dříve než aplikace
     depends_on:
       - db
 
+  # Služba 2: Samostatný kontejner s databází PostgreSQL
   db:
     image: postgres:16-alpine
     environment:
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=heslo123
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-heslo123}
       - POSTGRES_DB=manhwadb
+      # Uložení databázových souborů do trvalého úložiště /data (přežije redeploy)
       - PGDATA=/data/pgdata_new
+    # Automatický restart databáze při pádu
     restart: always
