@@ -1,6 +1,17 @@
-flask==3.1.1
+# Webový mikro-framework pro běh serveru a routování
+Flask==3.0.2
+
+# Ovladač pro připojení k databázi PostgreSQL
 psycopg2-binary==2.9.9
-requests
-httpx
-openai
-python-dotenv
+
+# Knihovna pro stahování dat z externího Jikan API
+requests==2.31.0
+
+# Moderní HTTP klient (použit pro vypnutí SSL verifikace u AI API)
+httpx==0.27.0
+
+# Oficiální klient pro komunikaci s AI modely přes OpenAI rozhraní
+openai==1.14.3
+
+# Podpora pro načítání proměnných ze souboru .env při lokálním vývoji
+python-dotenv==1.0.1
