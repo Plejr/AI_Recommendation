@@ -15,7 +15,7 @@ services:
     depends_on:
       - db
 
-  # Služba 2: Samostatný kontejner s databází PostgreSQL
+  # Služba 2:  Samostatný kontejner s databází PostgreSQL
   db:
     image: postgres:16-alpine
     environment:
